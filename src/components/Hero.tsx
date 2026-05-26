@@ -120,7 +120,7 @@ function Hero() {
 
             <motion.div
               variants={itemVariants}
-              className="relative z-10 bg-panel-bright border-2 border-cream/20 p-6 sm:p-8 shadow-[10px_10px_0_rgba(251,113,133,0.35)] lg:translate-x-6 lg:-translate-y-8"
+              className="relative z-10 bg-panel-bright border-2 border-cream/20 p-6 sm:p-8 shadow-theme-hot-lg lg:translate-x-6 lg:-translate-y-8"
             >
               <div className="flex items-end justify-between gap-4 mb-6 border-b-2 border-electric/40 pb-4">
                 <p className="font-display font-bold text-electric uppercase tracking-[0.25em] text-xs">

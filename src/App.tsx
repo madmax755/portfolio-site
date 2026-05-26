@@ -2,7 +2,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Suspense, lazy } from 'react'
 import Navigation from './components/Navigation'
+import ThemePicker from './components/ThemePicker'
 import TickerTape from './components/TickerTape'
+import { ThemeProvider } from './theme/ThemeContext'
 import Hero from './components/Hero'
 import Portfolio from './components/Portfolio'
 import Blog from './components/Blog'
@@ -36,6 +38,7 @@ function BlogLoading() {
 
 function App() {
   return (
+    <ThemeProvider>
     <Router>
       <div className="min-h-screen relative bg-ink text-cream">
         <div className="fixed inset-0 z-0 bg-ink pointer-events-none overflow-hidden" aria-hidden>
@@ -76,8 +79,10 @@ function App() {
           </motion.main>
           <Footer />
         </div>
+        <ThemePicker />
       </div>
     </Router>
+    </ThemeProvider>
   )
 }
 

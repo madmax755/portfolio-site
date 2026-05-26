@@ -1,0 +1,77 @@
+/* Theme tokens — switched via html[data-theme] */
+
+:root,
+[data-theme='violet-rose'] {
+  --theme-ink: #0c0a12;
+  --theme-surface: #12101a;
+  --theme-panel: #1a1724;
+  --theme-panel-bright: #252033;
+  --theme-cream: #eeeaf5;
+  --theme-hot: #fb7185;
+  --theme-hot-dim: #e85d75;
+  --theme-electric: #a78bfa;
+  --theme-electric-rgb: 167, 139, 250;
+  --theme-hot-rgb: 251, 113, 133;
+  --theme-cream-rgb: 238, 234, 245;
+  --theme-katex-bg-rgb: 26, 23, 36;
+}
+
+[data-theme='neon'] {
+  --theme-ink: #030306;
+  --theme-surface: #07070c;
+  --theme-panel: #0c0c14;
+  --theme-panel-bright: #13131f;
+  --theme-cream: #e6eaf2;
+  --theme-hot: #ff1f8f;
+  --theme-hot-dim: #d91878;
+  --theme-electric: #00e5f5;
+  --theme-electric-rgb: 0, 229, 245;
+  --theme-hot-rgb: 255, 31, 143;
+  --theme-cream-rgb: 230, 234, 242;
+  --theme-katex-bg-rgb: 15, 15, 24;
+}
+
+[data-theme='ember'] {
+  --theme-ink: #120c0a;
+  --theme-surface: #1a1210;
+  --theme-panel: #241a16;
+  --theme-panel-bright: #302420;
+  --theme-cream: #f5ebe4;
+  --theme-hot: #ff6b4a;
+  --theme-hot-dim: #e05538;
+  --theme-electric: #e8b84a;
+  --theme-electric-rgb: 232, 184, 74;
+  --theme-hot-rgb: 255, 107, 74;
+  --theme-cream-rgb: 245, 235, 228;
+  --theme-katex-bg-rgb: 36, 26, 22;
+}
+
+[data-theme='arctic'] {
+  --theme-ink: #0a1018;
+  --theme-surface: #101820;
+  --theme-panel: #152028;
+  --theme-panel-bright: #1e2a36;
+  --theme-cream: #e8f0f8;
+  --theme-hot: #ff8c9a;
+  --theme-hot-dim: #e07080;
+  --theme-electric: #5eb3f5;
+  --theme-electric-rgb: 94, 179, 245;
+  --theme-hot-rgb: 255, 140, 154;
+  --theme-cream-rgb: 232, 240, 248;
+  --theme-katex-bg-rgb: 21, 32, 40;
+}
+
+[data-theme='forest'] {
+  --theme-ink: #0a0f0d;
+  --theme-surface: #101916;
+  --theme-panel: #141f1a;
+  --theme-panel-bright: #1c2a22;
+  --theme-cream: #e8ebe4;
+  --theme-hot: #f4a261;
+  --theme-hot-dim: #d4894f;
+  --theme-electric: #7dd3a8;
+  --theme-electric-rgb: 125, 211, 168;
+  --theme-hot-rgb: 244, 162, 97;
+  --theme-cream-rgb: 232, 235, 228;
+  --theme-katex-bg-rgb: 20, 31, 26;
+}
