@@ -6,7 +6,7 @@ export type ThemePreset = {
   description: string
 }
 
-export const DEFAULT_THEME_ID: ThemeId = 'violet-rose'
+export const DEFAULT_THEME_ID: ThemeId = 'arctic'
 
 export const THEME_STORAGE_KEY = 'portfolio-theme-id'
 

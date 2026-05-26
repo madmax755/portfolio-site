@@ -1,6 +1,5 @@
 /* Theme tokens — switched via html[data-theme] */
 
-:root,
 [data-theme='violet-rose'] {
   --theme-ink: #0c0a12;
   --theme-surface: #12101a;
@@ -46,6 +45,7 @@
   --theme-katex-bg-rgb: 36, 26, 22;
 }
 
+:root,
 [data-theme='arctic'] {
   --theme-ink: #0a1018;
   --theme-surface: #101820;
