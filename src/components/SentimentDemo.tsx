@@ -166,7 +166,7 @@ function SentimentDemo() {
               </motion.button>
             </div>
 
-            <div className="w-full lg:w-72 bg-panel border-2 border-cream/15 p-6 flex flex-col shadow-[6px_6px_0_rgba(125,211,168,0.2)]">
+            <div className="w-full lg:w-72 bg-panel border-2 border-cream/15 p-6 flex flex-col shadow-[6px_6px_0_rgba(167,139,250,0.2)]">
               <h2 className="font-display font-bold text-sm uppercase tracking-[0.2em] text-electric mb-4">Analysis</h2>
 
               {isAnalysing ? (

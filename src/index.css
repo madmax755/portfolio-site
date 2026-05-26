@@ -8,15 +8,15 @@
   --font-display: "Chakra Petch", ui-sans-serif, sans-serif;
   --font-sans: "Barlow", ui-sans-serif, sans-serif;
 
-  /* Neutrals + two accents: sage (electric) + amber (hot) */
-  --color-ink: #0a0f0d;
-  --color-surface: #101916;
-  --color-panel: #141f1a;
-  --color-panel-bright: #1c2a22;
-  --color-cream: #e8ebe4;
-  --color-hot: #f4a261;
-  --color-hot-dim: #d4894f;
-  --color-electric: #7dd3a8;
+  /* Neutrals + two accents: periwinkle (electric) + rose (hot) */
+  --color-ink: #0c0a12;
+  --color-surface: #12101a;
+  --color-panel: #1a1724;
+  --color-panel-bright: #252033;
+  --color-cream: #eeeaf5;
+  --color-hot: #fb7185;
+  --color-hot-dim: #e85d75;
+  --color-electric: #a78bfa;
 }
 
 html {
@@ -98,7 +98,7 @@ body {
   text-decoration: none;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
   border: 2px solid var(--color-electric);
-  box-shadow: 4px 4px 0 rgba(125, 211, 168, 0.25);
+  box-shadow: 4px 4px 0 rgba(167, 139, 250, 0.25);
 }
 
 .btn-secondary:hover {
@@ -120,7 +120,7 @@ body {
 
 .card:hover {
   border-color: var(--color-electric);
-  box-shadow: 8px 8px 0 rgba(125, 211, 168, 0.18);
+  box-shadow: 8px 8px 0 rgba(167, 139, 250, 0.18);
   transform: translate(-2px, -2px);
 }
 
@@ -227,13 +227,13 @@ body {
   margin: 1.5rem 0;
   color: #a8aebf;
   font-style: italic;
-  background-color: rgba(125, 211, 168, 0.06);
+  background-color: rgba(167, 139, 250, 0.06);
   padding: 1rem;
   border-radius: 0;
 }
 
 .prose code:not(pre code) {
-  background-color: rgba(125, 211, 168, 0.12);
+  background-color: rgba(167, 139, 250, 0.12);
   color: var(--color-electric);
   padding: 0.2rem 0.4rem;
   border-radius: 0;
@@ -317,7 +317,7 @@ body {
 }
 
 .prose th {
-  background-color: rgba(244, 162, 97, 0.18);
+  background-color: rgba(251, 113, 133, 0.18);
   color: var(--color-cream);
   font-weight: 700;
   font-family: var(--font-display);
