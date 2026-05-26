@@ -336,7 +336,7 @@ function CNNDemo() {
                 </div>
               </div>
 
-              <div className="flex min-h-[284px] w-full flex-col border-2 border-cream/15 bg-panel p-4 shadow-[6px_6px_0_rgba(255,15,127,0.25)]">
+              <div className="flex min-h-[284px] w-full flex-col border-2 border-cream/15 bg-panel p-4 shadow-[6px_6px_0_rgba(244,162,97,0.25)]">
                 <h2 className="font-display font-bold text-sm uppercase tracking-[0.2em] text-electric mb-4">Predictions</h2>
                 <div className="flex-1 flex flex-col justify-between gap-2">
                   {predictions.length === 0 ? (

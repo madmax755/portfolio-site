@@ -6,9 +6,7 @@ const TICKER_ITEMS = [
   'Rust & systems',
   'Machine learning',
   'Python & ML',
-  'Maths nerd',
   'React & TypeScript',
-  'Codex > Claude',
   'United Kingdom',
 ]
 
