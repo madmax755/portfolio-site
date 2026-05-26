@@ -11,18 +11,6 @@
 </head>
 
 <body>
-  <script>
-    (function () {
-      var key = 'portfolio-theme-id';
-      var valid = ['violet-rose', 'neon', 'ember', 'arctic', 'forest'];
-      var stored = localStorage.getItem(key);
-      if (stored && valid.indexOf(stored) !== -1) {
-        document.documentElement.dataset.theme = stored;
-      } else {
-        document.documentElement.dataset.theme = 'arctic';
-      }
-    })();
-  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
