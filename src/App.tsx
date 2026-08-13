@@ -24,7 +24,7 @@ const cnnFrontmatter = {
 
 function BlogLoading() {
   return (
-    <div className="pt-32 pb-16 flex flex-col items-center justify-center min-h-[50vh]">
+    <div className="pt-16 pb-16 flex flex-col items-center justify-center min-h-[50vh]">
       <div
         className="w-10 h-10 border-[3px] border-electric border-t-transparent mb-4 animate-spin"
         style={{ borderRadius: 0 }}
