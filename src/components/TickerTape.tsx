@@ -3,12 +3,10 @@ import { useReducedMotion } from 'framer-motion'
 const TICKER_ITEMS = [
   'Max Kendall',
   'Software engineer',
-  'Man Group',
-  'DealerOS',
   'Rust & systems',
   'Machine learning',
+  'Python & ML',
   'React & TypeScript',
-  'Oxford Maths',
   'United Kingdom',
 ]
 
