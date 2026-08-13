@@ -265,7 +265,7 @@ function CNNDemo() {
   }
 
   return (
-    <div className="pt-20 pb-16 min-h-screen">
+    <div className="pt-6 pb-16 min-h-screen">
       {/* Back button */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 md:mb-8">
         <Link

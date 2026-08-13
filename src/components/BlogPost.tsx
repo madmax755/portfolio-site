@@ -20,7 +20,7 @@ function BlogPost({ frontmatter, children }: BlogPostProps) {
         aria-hidden
       />
 
-      <div className="relative z-10 pt-20 pb-16">
+      <div className="relative z-10 pt-6 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <Link
             to="/blog"

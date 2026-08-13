@@ -2,6 +2,15 @@ import { motion } from 'framer-motion'
 import { Calendar, ExternalLink, Github, MapPin, Mail, Phone, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+type PortfolioEntry = {
+  period: string
+  title: string
+  description: string
+  achievements: string[]
+  link?: string
+  demo?: string
+}
+
 function Portfolio() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -24,38 +33,49 @@ function Portfolio() {
     },
   }
 
-  const experiences = [
+  const experiences: PortfolioEntry[] = [
     {
-      period: 'Jul 2025 – Sep 2025',
-      title: 'Software Engineer — Techex',
-      description: 'Worked on performance optimisation and streaming infrastructure at Techex.',
+      period: 'Jul 2026 – Sep 2026',
+      title: 'Software Engineering Internship — Man Group',
+      description:
+        'Built production tooling and agent systems on firm-wide infrastructure: React dashboards, Kubernetes deployments, and an MCP-backed storage analysis agent.',
       achievements: [
-        'Refactored React components to avoid unmount/remount cycles, optimised MobX usage, and stabilised the UI',
-        'Implemented process-specific CPU usage tracking and real-time charts for module statistics',
-        'Developed WHIP/WebRTC Rust output module to parse incoming PES packets and stream RTP packets, debugging with Wireshark',
-        'Automated encoder video quality testing (VMAF), saving over a week of manual effort per test round',
+        'Built a full-stack, end-to-end tested tech radar dashboard with a React frontend and backend integrating with firm-wide metrics services via APIs and Kafka.',
+        'Deployed the application, cron jobs, and workers to Kubernetes, configuring Traefik and External Secrets with HashiCorp Vault, and provisioning supporting infrastructure with Terraform.',
+        'Developed a storage analysis agent (TUI & Slack) to attribute storage resources to internal teams, wiring together tools to search firm-wide repositories, query Active Directory, inspect Git history and Terraform configurations, and access internal tooling and metrics through abstracted MCP functions.',
+        'Curated a test set of storage-resource-to-team mapping tasks and created tooling to robustly evaluate the agent, enabling informed and semi-automated iteration of its tooling and knowledge base.',
       ],
     },
     {
       period: 'Feb 2025 – Ongoing',
-      title: 'Full-stack Car Inventory & Invoicing System',
+      title: 'Founder & Software Engineer — DealerOS',
+      link: 'https://dealeros.tech',
       description:
-        'Developed, sold, and provided support for a full-stack vehicle inventory & invoicing platform with a Python FastAPI backend and a custom React frontend.',
+        'Founded and shipped DealerOS: worked with dealerships to design, build, and put a full-stack management platform into production as their day-to-day core system, then sold, onboarded, and supported multiple live deployments.',
       achievements: [
-        'Automated data ingestion by building a Selenium-based web scraper with scheduled cron jobs to update car listings',
-        'Implemented invoicing workflows including PDF generation and digital signing, enabling secure payment tracking and client-ready documentation',
+        'A full dealership product: inventory lifecycle management & invoicing; fully integrated accounting & VAT handling across different tax regimes, refunds, and part-exchanges; full statistics page showing per-vehicle sales performance metrics and dealership profitability; automated CRM using LLMs to categorise email enquiries and match customer vehicle interest to available and future stock; calendar and tasks with web push notifications; integration with TfL, DVLA, BCA, Autotrader, Facebook, Carwow, AACars, Cargurus, and other third-party services via API/SFTP/web scraping; fully configurable promotional public websites integrating with the dealer management system.',
+        'Built robust web-scraping pipelines for ~10 sites of varying architectures, reverse-engineering reliable ways to automate data gathering and vehicle listing. Built tooling and services to proxy traffic, rate-limit requests across deployments, clean and normalise data, and add metrics & alerting for errors and unexpected schema drift.',
+        'Self-hosted the entire stack: CI/CD pipelines that validate, build, and push images to an image registry and automate Kubernetes manifest deployment to staging and production hosts, with Prometheus and custom tooling for alerting.',
       ],
     },
     {
-      period: 'Aug 2024 – Ongoing',
-      title: 'Self-hosted Server',
-      link: 'https://maxkendall.com',
-      description: 'Hosting multiple web servers, a DNS server, a file server, a GitHub runner, and various other services.',
+      period: 'Jul 2025 – Sep 2025',
+      title: 'Software Engineering Internship — Techex',
+      description: 'Streaming infrastructure, encoder tooling, and UI stability work at Techex.',
       achievements: [
-        'Set up Nginx reverse proxy, Cloudflare DDNS via API, and CI/CD with GitHub Actions',
-        'Implemented SSH access with keys + fail2ban for security',
-        'Automated off-site snapshot backups for resilience',
-        'Configured Prometheus + Grafana for remote alerts',
+        'Implemented a Rust WHIP/WebRTC output module, parsing incoming PES packets then repackaging and sending out RTP packets to the external peer (custom WebRTC UI component & external servers), debugging using Wireshark.',
+        'Automated encoder parameter tuning using Python, replacing manual sequential alignment and testing of encoded vs raw clips with a simple-to-use Python CLI, saving over a week of manual effort per round of testing.',
+        'Rearchitected core UI components to avoid pernicious issues stemming from unmount/remount cycles, debugged and introduced reference counting for socket subscriptions, and dramatically simplified MobX store usage — resulting in a more performant and stable UI.',
+      ],
+    },
+    {
+      period: 'Jul 2024 – Sep 2024',
+      title: 'Assistant Systems Engineer — Martin Baker Aircraft Company',
+      description:
+        'Pyrotechnic modelling and Monte Carlo sensitivity analysis for solid rocket motors.',
+      achievements: [
+        'Developed and validated pyrotechnic models for solid rocket motors using in-house simulation software, balancing model accuracy and generalisability through cross-validation techniques.',
+        'Executed Monte Carlo simulations to analyse sensitivity of performance parameters (impulse, action time) to variations in propellant burn rate profiles.',
       ],
     },
     {
@@ -65,31 +85,15 @@ function Portfolio() {
       demo: '/cnn-demo',
       description: 'Built a CNN library from scratch in C++ for image classification.',
       achievements: [
-        'Implemented convolutional, pooling, and dense layers',
-        'Custom Tensor3D class for efficient data handling',
-        'Custom optimisers (SGD, Momentum, Adam, AdamW with gradient clipping)',
-        'Model serialisation (save/load)',
-        'Achieved 99.4% accuracy on MNIST with augmentation',
-      ],
-    },
-    {
-      period: 'Sep 2024 – Oct 2024',
-      title: 'Feedforward Neural Network (from scratch in C++)',
-      link: 'https://github.com/madmax755/mlp-from-scratch',
-      demo: '/sentiment-demo',
-      description: 'Implemented a classic MLP neural network entirely in C++ without ML libraries.',
-      achievements: [
-        'Highly configurable network topologies with multiple activation functions (ReLU, Sigmoid, Softmax)',
-        'Optimisers: SGD, Momentum, NAG, Adam, AdamW',
-        'Multi-threaded training support',
-        'Model persistence and evaluation metrics',
-        'Reached 91% accuracy on MNIST digit classification',
+        'Implemented convolutional, pooling, and dense layers, a custom Tensor3D class, and AdamW optimisation.',
+        'Designed custom optimisers (SGD, Momentum, Adam, AdamW with gradient clipping).',
+        'Trained on MNIST with augmentation, achieving 99.4% accuracy.',
       ],
     },
   ]
 
   return (
-    <div className="pt-16">
+    <div className="pt-6">
       <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-6xl mx-auto relative">
           <div
@@ -129,7 +133,7 @@ function Portfolio() {
           >
             {experiences.map((exp, index) => (
               <motion.article
-                key={index}
+                key={exp.title}
                 variants={itemVariants}
                 className={`card relative overflow-visible ${
                   index % 2 === 0
