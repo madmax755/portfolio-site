@@ -15,6 +15,10 @@ export default defineConfig({
     react(),
   ],
   publicDir: 'public',
+  server: {
+    // Cloudflare quick tunnels use random *.trycloudflare.com hosts
+    allowedHosts: ['.trycloudflare.com'],
+  },
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
