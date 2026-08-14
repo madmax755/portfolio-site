@@ -34,18 +34,18 @@ function Portfolio() {
   }
 
   const experiences: PortfolioEntry[] = [
-    {
-      period: 'Jul 2026 – Sep 2026',
-      title: 'Software Engineering Internship — Man Group',
-      description:
-        'Built production tooling and agent systems on firm-wide infrastructure: React dashboards, Kubernetes deployments, and an MCP-backed storage analysis agent.',
-      achievements: [
-        'Built a full-stack, end-to-end tested tech radar dashboard with a React frontend and backend integrating with firm-wide metrics services via APIs and Kafka.',
-        'Deployed the application, cron jobs, and workers to Kubernetes, configuring Traefik and External Secrets with HashiCorp Vault, and provisioning supporting infrastructure with Terraform.',
-        'Developed a storage analysis agent (TUI & Slack) to attribute storage resources to internal teams, wiring together tools to search firm-wide repositories, query Active Directory, inspect Git history and Terraform configurations, and access internal tooling and metrics through abstracted MCP functions.',
-        'Curated a test set of storage-resource-to-team mapping tasks and created tooling to robustly evaluate the agent, enabling informed and semi-automated iteration of its tooling and knowledge base.',
-      ],
-    },
+    // {
+    //   period: 'Jul 2026 – Sep 2026',
+    //   title: 'Software Engineering Internship — Man Group',
+    //   description:
+    //     'Built production tooling and agent systems on firm-wide infrastructure: React dashboards, Kubernetes deployments, and an MCP-backed storage analysis agent.',
+    //   achievements: [
+    //     'Built a full-stack, end-to-end tested tech radar dashboard with a React frontend and backend integrating with firm-wide metrics services via APIs and Kafka.',
+    //     'Deployed the application, cron jobs, and workers to Kubernetes, configuring Traefik and External Secrets with HashiCorp Vault, and provisioning supporting infrastructure with Terraform.',
+    //     'Developed a storage analysis agent (TUI & Slack) to attribute storage resources to internal teams, wiring together tools to search firm-wide repositories, query Active Directory, inspect Git history and Terraform configurations, and access internal tooling and metrics through abstracted MCP functions.',
+    //     'Curated a test set of storage-resource-to-team mapping tasks and created tooling to robustly evaluate the agent, enabling informed and semi-automated iteration of its tooling and knowledge base.',
+    //   ],
+    // },
     {
       period: 'Feb 2025 – Ongoing',
       title: 'Founder & Software Engineer — DealerOS',
