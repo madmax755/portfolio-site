@@ -34,18 +34,6 @@ function Portfolio() {
   }
 
   const experiences: PortfolioEntry[] = [
-    // {
-    //   period: 'Jul 2026 – Sep 2026',
-    //   title: 'Software Engineering Internship — Man Group',
-    //   description:
-    //     'Built production tooling and agent systems on firm-wide infrastructure: React dashboards, Kubernetes deployments, and an MCP-backed storage analysis agent.',
-    //   achievements: [
-    //     'Built a full-stack, end-to-end tested tech radar dashboard with a React frontend and backend integrating with firm-wide metrics services via APIs and Kafka.',
-    //     'Deployed the application, cron jobs, and workers to Kubernetes, configuring Traefik and External Secrets with HashiCorp Vault, and provisioning supporting infrastructure with Terraform.',
-    //     'Developed a storage analysis agent (TUI & Slack) to attribute storage resources to internal teams, wiring together tools to search firm-wide repositories, query Active Directory, inspect Git history and Terraform configurations, and access internal tooling and metrics through abstracted MCP functions.',
-    //     'Curated a test set of storage-resource-to-team mapping tasks and created tooling to robustly evaluate the agent, enabling informed and semi-automated iteration of its tooling and knowledge base.',
-    //   ],
-    // },
     {
       period: 'Feb 2025 – Ongoing',
       title: 'Founder & Software Engineer — DealerOS',
@@ -56,6 +44,17 @@ function Portfolio() {
         'A full dealership product: inventory lifecycle management & invoicing; fully integrated accounting & VAT handling across different tax regimes, refunds, and part-exchanges; full statistics page showing per-vehicle sales performance metrics and dealership profitability; automated CRM using LLMs to categorise email enquiries and match customer vehicle interest to available and future stock; calendar and tasks with web push notifications; integration with TfL, DVLA, BCA, Autotrader, Facebook, Carwow, AACars, Cargurus, and other third-party services via API/SFTP/web scraping; fully configurable promotional public websites integrating with the dealer management system.',
         'Built robust web-scraping pipelines for ~10 sites of varying architectures, reverse-engineering reliable ways to automate data gathering and vehicle listing. Built tooling and services to proxy traffic, rate-limit requests across deployments, clean and normalise data, and add metrics & alerting for errors and unexpected schema drift.',
         'Self-hosted the entire stack: CI/CD pipelines that validate, build, and push images to an image registry and automate Kubernetes manifest deployment to staging and production hosts, with Prometheus and custom tooling for alerting.',
+      ],
+    },
+    {
+      period: 'Jun 2026 – Sep 2026',
+      title: 'Software Engineering Internship — Man Group',
+      description:
+        'Built production tooling and agent systems on firm-wide infrastructure: React dashboards, Kubernetes deployments, and an MCP-backed storage analysis agent. Received a return offer.',
+      achievements: [
+        'Built Magpie, a storage-attribution agent with a TUI and dashboard: batch-orchestrated investigations across storage resources and surfaced ownership in one UI, reconciling conflicting sources of truth and usage definitions with data-quality checks so attributions were credible.',
+        'Built a full-stack, end-to-end tested tech radar dashboard (React + backend) integrating firm-wide metrics via APIs and Kafka.',
+        'Deployed the tech radar (app, cron jobs, workers) on Kubernetes with Traefik and External Secrets / Vault, and provisioned supporting infrastructure with Terraform.',
       ],
     },
     {
