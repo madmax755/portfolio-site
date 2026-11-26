@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ChevronDown, Brain, MessageSquareText, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import NeuralName from './NeuralName'
 
 function Hero() {
   const containerVariants = {
@@ -44,13 +45,6 @@ function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-10 md:pt-14 pb-20">
-      <p
-        className="pointer-events-none absolute left-1/2 top-28 -translate-x-1/2 lg:left-[8%] lg:translate-x-0 font-display font-bold text-[clamp(4rem,18vw,14rem)] leading-none text-panel-bright/40 uppercase tracking-tighter select-none"
-        aria-hidden
-      >
-        SYS
-      </p>
-
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -83,11 +77,7 @@ function Hero() {
               <p className="tech-bracket font-display text-hot uppercase tracking-[0.35em] text-xs font-bold">
                 Hello — I am
               </p>
-              <h1 className="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5.25rem] leading-[0.92] tracking-tight uppercase glitch-text">
-                <span className="text-cream">Max</span>
-                <br />
-                <span className="text-hot">Kendall</span>
-              </h1>
+<NeuralName />
               <div className="relative max-w-xl mx-auto lg:mx-0">
                 <div className="absolute -left-1 top-0 bottom-0 w-1 bg-hot" aria-hidden />
                 <p className="font-sans text-lg sm:text-xl md:text-2xl font-semibold text-cream/90 pl-5 py-2 border-2 border-cream/10 bg-panel/60">
