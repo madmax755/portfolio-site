@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Suspense, lazy } from 'react'
 import Navigation from './components/Navigation'
@@ -34,6 +34,12 @@ function BlogLoading() {
   )
 }
 
+/** The ticker runs on the home page only; other pages just clear the fixed navigation. */
+function TopBand() {
+  const { pathname } = useLocation()
+  return pathname === '/' ? <TickerTape /> : <div className="h-16 md:h-[4.5rem]" aria-hidden />
+}
+
 function App() {
   return (
     <Router>
@@ -46,7 +52,7 @@ function App() {
 
         <div className="relative z-10">
           <Navigation />
-          <TickerTape />
+          <TopBand />
           <motion.main
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

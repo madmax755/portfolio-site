@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Calendar, ExternalLink, Github, MapPin, Mail, Phone, Play } from 'lucide-react'
+import { Calendar, ExternalLink, Github, Play } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 
 type PortfolioEntry = {
@@ -281,35 +281,9 @@ function Portfolio() {
             <h2 className="font-display font-bold text-cream text-3xl md:text-5xl mb-4 uppercase tracking-tight">
               Let&apos;s build something
             </h2>
-            <p className="text-lg text-cream/70 mb-14 max-w-2xl mx-auto font-semibold">
+            <p className="text-lg text-cream/70 mb-10 max-w-2xl mx-auto font-semibold">
               I am always interested in new opportunities and sharp problems. If that sounds like your team, get in touch.
             </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-left">
-              <motion.div
-                className="card border-l-[8px] border-l-hot md:translate-y-2 bg-panel-bright/50"
-                whileHover={{ y: -2 }}
-              >
-                <Mail className="text-hot mb-4" size={28} strokeWidth={2.25} />
-                <h3 className="font-display font-bold text-cream uppercase text-xs tracking-[0.2em] mb-2">Email</h3>
-                <p className="text-cream/75 font-semibold">max@maxkendall.com</p>
-              </motion.div>
-
-              <motion.div className="card border-l-[8px] border-l-electric md:-translate-y-2" whileHover={{ y: -2 }}>
-                <Phone className="text-electric mb-4" size={28} strokeWidth={2.25} />
-                <h3 className="font-display font-bold text-cream uppercase text-xs tracking-[0.2em] mb-2">Phone</h3>
-                <p className="text-cream/75 font-semibold">07400 502233</p>
-              </motion.div>
-
-              <motion.div
-                className="card border-l-[8px] border-l-hot md:translate-y-2 bg-panel-bright/50"
-                whileHover={{ y: -2 }}
-              >
-                <MapPin className="text-hot mb-4" size={28} strokeWidth={2.25} />
-                <h3 className="font-display font-bold text-cream uppercase text-xs tracking-[0.2em] mb-2">Location</h3>
-                <p className="text-cream/75 font-semibold">United Kingdom</p>
-              </motion.div>
-            </div>
 
             <motion.a
               href="mailto:max@maxkendall.com"

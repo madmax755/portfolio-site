@@ -81,7 +81,6 @@ function Footer() {
             </div>
             <div className="text-cream/55 text-sm space-y-1 font-semibold">
               <p>max@maxkendall.com</p>
-              <p>07400 502233</p>
             </div>
           </motion.div>
         </div>
