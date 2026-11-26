@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ChevronDown, Brain, MessageSquareText, ArrowRight } from 'lucide-react'
+import { Brain, MessageSquareText, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import NeuralName from './NeuralName'
 
@@ -67,10 +67,6 @@ function Hero() {
                 className="hidden lg:block absolute -bottom-2 left-[5.5rem] w-56 h-16 bg-hot/80 border-2 border-cream z-10 rotate-[3deg]"
                 aria-hidden
               />
-              <div
-                className="hidden lg:block absolute top-1/2 -right-4 w-24 h-2 bg-electric z-30 rotate-90"
-                aria-hidden
-              />
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-5 relative z-30">
@@ -100,14 +96,6 @@ function Hero() {
           </div>
 
           <div className="lg:col-span-5 relative lg:min-h-[440px] flex flex-col justify-center">
-            <motion.div
-              variants={itemVariants}
-              className="absolute -top-6 right-2 lg:right-0 z-0 font-display text-[10px] font-bold uppercase tracking-[0.3em] text-electric/80 text-right hidden sm:block"
-              aria-hidden
-            >
-              [ LIVE_DEMOS ]
-            </motion.div>
-
             <motion.div
               variants={itemVariants}
               className="relative z-10 bg-panel-bright border-2 border-cream/20 p-6 sm:p-8 shadow-theme-hot-lg lg:translate-x-6 lg:-translate-y-8"
@@ -158,16 +146,6 @@ function Hero() {
             />
           </div>
 
-          <motion.div variants={itemVariants} className="col-span-full flex justify-center pt-8 lg:pt-2">
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="text-cream/35 hover:text-hot transition-colors cursor-default"
-              aria-hidden
-            >
-              <ChevronDown size={36} strokeWidth={2.5} />
-            </motion.div>
-          </motion.div>
         </motion.div>
       </div>
     </section>

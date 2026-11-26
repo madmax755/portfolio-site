@@ -188,16 +188,8 @@ function Portfolio() {
               <motion.article
                 key={exp.title}
                 variants={itemVariants}
-                className={`card relative overflow-visible ${
-                  index % 2 === 0
-                    ? 'md:-rotate-[0.35deg] md:translate-x-1'
-                    : 'md:rotate-[0.35deg] md:-translate-x-1'
-                } ${index % 2 === 0 ? 'border-t-4 border-t-electric' : 'border-t-4 border-t-hot'}`}
+                className={`card relative border-t-4 ${index % 2 === 0 ? 'border-t-electric' : 'border-t-hot'}`}
               >
-                <div
-                  className="absolute -top-3 -right-3 w-16 h-8 bg-electric/90 border-2 border-ink z-10 rotate-6 pointer-events-none hidden sm:block"
-                  aria-hidden
-                />
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <Calendar className="text-electric shrink-0" size={20} strokeWidth={2.25} />

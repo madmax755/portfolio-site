@@ -44,10 +44,6 @@ function Blog() {
     <div className="pt-6">
       <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto relative">
-          <div
-            className="absolute -top-2 left-4 md:left-12 w-28 h-28 border-2 border-electric/50 rotate-[10deg] pointer-events-none hidden md:block bg-electric/10"
-            aria-hidden
-          />
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}

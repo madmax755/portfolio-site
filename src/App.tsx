@@ -40,12 +40,8 @@ function App() {
       <div className="min-h-screen relative bg-ink text-cream">
         <div className="fixed inset-0 z-0 bg-ink pointer-events-none overflow-hidden" aria-hidden>
           <div className="absolute -top-20 -right-10 w-[min(60vw,480px)] h-56 bg-hot/30 rotate-[-10deg] border-2 border-cream/25" />
-          <div className="absolute top-[22%] -left-12 w-80 h-44 bg-electric/12 rotate-[7deg] border-2 border-cream/15" />
-          <div className="absolute top-[48%] right-[4%] w-36 h-36 bg-hot/22 rotate-[-18deg] border-2 border-ink" />
-          <div className="absolute bottom-[18%] left-[12%] w-52 h-28 bg-electric/15 rotate-[4deg] border-2 border-cream/12" />
-          <div className="absolute bottom-24 right-[22%] w-28 h-28 bg-hot/18 rotate-[14deg] border-2 border-ink" />
-          <div className="absolute top-[60%] left-[40%] w-px h-32 bg-electric/35 rotate-90 hidden lg:block" />
-          <div className="absolute top-[15%] right-[35%] w-20 h-20 border-2 border-hot/45 rotate-45" />
+          <div className="absolute top-[22%] -left-56 w-80 h-44 bg-electric/12 rotate-[7deg] border-2 border-cream/15" />
+          <div className="absolute top-[48%] -right-16 w-36 h-36 bg-hot/22 rotate-[-18deg] border-2 border-ink" />
         </div>
 
         <div className="relative z-10">
