@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Calendar, ExternalLink, Github, MapPin, Mail, Phone, Play } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 type PortfolioEntry = {
   period: string
@@ -11,7 +11,12 @@ type PortfolioEntry = {
   demo?: string
 }
 
+type Tab = 'experience' | 'projects'
+
 function Portfolio() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab: Tab = searchParams.get('tab') === 'projects' ? 'projects' : 'experience'
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -39,11 +44,11 @@ function Portfolio() {
       title: 'Founder & Software Engineer — DealerOS',
       link: 'https://dealeros.tech',
       description:
-        'Founded and shipped DealerOS: worked with dealerships to design, build, and put a full-stack management platform into production as their day-to-day core system, then sold, onboarded, and supported multiple live deployments.',
+        'Founded DealerOS: worked with dealerships to design and build a full-stack management platform that runs as their day-to-day core system, then sold it to, onboarded, and now support four dealerships.',
       achievements: [
-        'A full dealership product: inventory lifecycle management & invoicing; fully integrated accounting & VAT handling across different tax regimes, refunds, and part-exchanges; full statistics page showing per-vehicle sales performance metrics and dealership profitability; automated CRM using LLMs to categorise email enquiries and match customer vehicle interest to available and future stock; calendar and tasks with web push notifications; integration with TfL, DVLA, BCA, Autotrader, Facebook, Carwow, AACars, Cargurus, and other third-party services via API/SFTP/web scraping; fully configurable promotional public websites integrating with the dealer management system.',
-        'Built robust web-scraping pipelines for ~10 sites of varying architectures, reverse-engineering reliable ways to automate data gathering and vehicle listing. Built tooling and services to proxy traffic, rate-limit requests across deployments, clean and normalise data, and add metrics & alerting for errors and unexpected schema drift.',
-        'Self-hosted the entire stack: CI/CD pipelines that validate, build, and push images to an image registry and automate Kubernetes manifest deployment to staging and production hosts, with Prometheus and custom tooling for alerting.',
+        'Built accounting and VAT handling across tax regimes, refunds, and part-exchanges, and an LLM-driven CRM that categorises email enquiries and matches buyer interest to current and future stock.',
+        'Built web-scraping and listing pipelines for ~10 sites (Autotrader, BCA, Facebook, Carwow, and others), with tooling to proxy traffic, rate-limit across deployments, normalise data, and alert on errors and schema drift.',
+        'Self-hosted the entire stack: CI/CD that validates, builds, and pushes images, then deploys Kubernetes manifests to staging and production, with Prometheus and custom alerting.',
       ],
     },
     {
@@ -52,7 +57,7 @@ function Portfolio() {
       description:
         'Built production tooling and agent systems on firm-wide infrastructure: React dashboards, Kubernetes deployments, and an MCP-backed storage analysis agent. Received a return offer.',
       achievements: [
-        'Built Magpie, a storage-attribution agent with a TUI and dashboard: batch-orchestrated investigations across storage resources and surfaced ownership in one UI, reconciling conflicting sources of truth and usage definitions with data-quality checks so attributions were credible.',
+        'Built Magpie, a storage-attribution agent with a TUI and dashboard: batch-orchestrated investigations across storage resources and surfaced ownership in one UI, reconciling conflicting sources of truth with data-quality checks so attributions were credible.',
         'Built a full-stack, end-to-end tested tech radar dashboard (React + backend) integrating firm-wide metrics via APIs and Kafka.',
         'Deployed the tech radar (app, cron jobs, workers) on Kubernetes with Traefik and External Secrets / Vault, and provisioned supporting infrastructure with Terraform.',
       ],
@@ -64,7 +69,7 @@ function Portfolio() {
       achievements: [
         'Implemented a Rust WHIP/WebRTC output module, parsing incoming PES packets then repackaging and sending out RTP packets to the external peer (custom WebRTC UI component & external servers), debugging using Wireshark.',
         'Automated encoder parameter tuning using Python, replacing manual sequential alignment and testing of encoded vs raw clips with a simple-to-use Python CLI, saving over a week of manual effort per round of testing.',
-        'Rearchitected core UI components to avoid pernicious issues stemming from unmount/remount cycles, debugged and introduced reference counting for socket subscriptions, and dramatically simplified MobX store usage — resulting in a more performant and stable UI.',
+        'Rearchitected core UI components to remove unmount/remount cycles, added reference counting for socket subscriptions, and simplified MobX store usage, making the UI faster and more stable.',
       ],
     },
     {
@@ -77,6 +82,9 @@ function Portfolio() {
         'Executed Monte Carlo simulations to analyse sensitivity of performance parameters (impulse, action time) to variations in propellant burn rate profiles.',
       ],
     },
+  ]
+
+  const projects: PortfolioEntry[] = [
     {
       period: 'Nov 2024 – Dec 2024',
       title: 'Convolutional Neural Network (from scratch in C++)',
@@ -84,12 +92,30 @@ function Portfolio() {
       demo: '/cnn-demo',
       description: 'Built a CNN library from scratch in C++ for image classification.',
       achievements: [
-        'Implemented convolutional, pooling, and dense layers, a custom Tensor3D class, and AdamW optimisation.',
+        'Implemented convolutional, pooling, and dense layers on a custom Tensor3D class.',
         'Designed custom optimisers (SGD, Momentum, Adam, AdamW with gradient clipping).',
         'Trained on MNIST with augmentation, achieving 99.4% accuracy.',
       ],
     },
+    {
+      period: 'Sep 2024 – Oct 2024',
+      title: 'Feedforward Neural Network (from scratch in C++)',
+      link: 'https://github.com/madmax755/mlp-from-scratch',
+      demo: '/sentiment-demo',
+      description: 'Implemented a classic MLP neural network entirely in C++ without ML libraries.',
+      achievements: [
+        'Configurable network topologies with ReLU, Sigmoid, and Softmax activations, and multi-threaded training.',
+        'Optimisers: SGD, Momentum, NAG, Adam, AdamW.',
+        'Reached 91% accuracy on MNIST digit classification.',
+      ],
+    },
   ]
+
+  const tabs: { id: Tab; label: string; entries: PortfolioEntry[] }[] = [
+    { id: 'experience', label: 'Experience', entries: experiences },
+    { id: 'projects', label: 'Projects', entries: projects },
+  ]
+  const entries = tab === 'projects' ? projects : experiences
 
   return (
     <div className="pt-6">
@@ -121,16 +147,44 @@ function Portfolio() {
       </section>
 
       <section className="pb-20 md:pb-28 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto relative">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex gap-3 mb-10 md:mb-12" role="tablist" aria-label="Portfolio sections">
+            {tabs.map((t) => {
+              const active = t.id === tab
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${t.id}`}
+                  aria-selected={active}
+                  aria-controls="portfolio-panel"
+                  onClick={() => setSearchParams(t.id === 'experience' ? {} : { tab: t.id }, { replace: true })}
+                  className={`inline-flex items-center gap-2 font-display font-bold text-xs md:text-sm uppercase tracking-[0.2em] px-4 py-2.5 border-2 transition-colors ${
+                    active
+                      ? 'bg-electric text-ink border-ink'
+                      : 'text-cream border-cream/25 hover:border-electric hover:text-electric'
+                  }`}
+                >
+                  {t.label}
+                  <span className={active ? 'text-ink/60' : 'text-cream/40'}>{t.entries.length}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="max-w-3xl mx-auto relative" role="tabpanel" id="portfolio-panel" aria-labelledby={`tab-${tab}`}>
           <div className="absolute left-2 top-0 bottom-0 w-0.5 bg-electric/30 hidden md:block" aria-hidden />
 
           <motion.div
+            key={tab}
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             className="space-y-10 md:space-y-12 md:pl-10"
           >
-            {experiences.map((exp, index) => (
+            {entries.map((exp, index) => (
               <motion.article
                 key={exp.title}
                 variants={itemVariants}
